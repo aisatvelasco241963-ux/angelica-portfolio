@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angelica Mae C. Velasco | Portfolio</title>
+  <style>
+    :root {
+      --bg: #fff5f8;
+      --surface: #ffffff;
+      --primary: #4a152c;
+      --accent: #db2777;
+      --accent-soft: #fce7f3;
+      --text: #3f2a33;
+      --muted: #7c5c69;
+      --border: #fbcfe8;
+      --radius: 14px;
+    }
+
+    {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 245, 248, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .logo svg {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--primary);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.75rem;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    home {
+      padding: 5.5rem 0 4.5rem;
+      background: linear-gradient(135deg, #fce7f3 0%, #fff5f8 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.35rem;
+      line-height: 1.2;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      margin-bottom: 1.8rem;
+      color: var(--text);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #be185d;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(219, 39, 119, 0.08);
+    }
+
+    .profile-img {
+      width: 135px;
+      height: 135px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      display: block;
+      background-color: var(--accent-soft);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+      font-size: 1.12rem;
+    }
+
+    .card .meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .skill-tag {
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .contact-item {
+      margin-bottom: 1.1rem;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--bg);
+    }
+
+    .contact-form button {
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    footer {
+      background: var(--primary);
+      color: #fce7f3;
+      padding: 2.5rem 0;
+      margin-top: 2rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: #f472b6;
+    }
+
+    .copyright {
+      width: 100%;
+      border-top: 1px solid rgba(251, 207, 232, 0.2);
+      padding-top: 1.2rem;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      text-align: center;
+      color: #f9a8d4;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        display: none;
+        padding: 1rem 5%;
+      }
+
+      nav.active {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#home" class="logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#DB2777"/>
+          <path d="M12 28L20 11L28 28H23.5L20 20.2L16.5 28H12Z" fill="white"/>
+        </svg>
+        <span>Angelica Velasco</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
+
+      <nav id="navMenu">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">BS Computer Science &bull; Section BC5MB</span>
+        <h1>Hi, I'm Angelica Mae C. Velasco</h1>
+        <p>
+          A dedicated Computer Science student at AISAT with a strong foundation in
+          organization, technology, and creative problem-solving. Welcome to my personal portfolio.
+        </p>
+        <div class="btn-group">
+          <a href="#about" class="btn btn-primary">About Me</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img src="profile.jpg" alt="Angelica Mae C. Velasco" class="profile-img" />
+        <h3 style="color: var(--primary);">Angelica Mae C. Velasco</h3>
+        <p style="color: var(--muted); font-size: 0.95rem; margin-top: 0.3rem;">
+          BS Computer Science<br />
+          Section BC5MB
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">Getting to know my background and goals</p>
+      <div class="card">
+        <p>
+          I am <strong>Angelica Mae C. Velasco</strong>, currently pursuing a
+          <strong>Bachelor of Science in Computer Science</strong> (Section BC5MB) at the
+          Asian Institute of Science and Technology (AISAT). Having graduated with honors
+          from the ABM strand in Senior High School, I bring both analytical organization
+          and a passion for learning technology, computer architecture, and responsive web design.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" style="background: rgba(252, 231, 243, 0.45); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <p class="section-subtitle">My academic journey</p>
+      <div class="grid-2">
+        <div class="card">
+          <p class="meta">2024 – Present</p>
+          <h3>Bachelor of Science in Computer Science</h3>
+          <p>AISAT (Asian Institute of Science and Technology)</p>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem;">
+            Section BC5MB &bull; Currently taking AR101 (Architecture and Organization)
+          </p>
+        </div>
+
+        <div class="card">
+          <p class="meta">2022 – 2024</p>
+          <h3>Senior High School (ABM Strand)</h3>
+          <p>The First Uniting Christian School</p>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem;">
+            Graduated with Honors
+          </p>
+        </div>
+
+        <div class="card">
+          <p class="meta">2018 – 2022</p>
+          <h3>Junior High School</h3>
+          <p>Langkaan II National High School</p>
+        </div>
+
+        <div class="card">
+          <p class="meta">2012 – 2018</p>
+          <h3>Elementary</h3>
+          <p>Francisco E. Barzaga</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-subtitle">Technical and interpersonal strengths</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Technical Skills</h3>
+          <div class="skills-list">
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">Responsive Web Design</span>
+            <span class="skill-tag">Computer Organization</span>
+            <span class="skill-tag">MS Office &amp; Documentation</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Soft Skills</h3>
+          <div class="skills-list">
+            <span class="skill-tag">Time Management</span>
+            <span class="skill-tag">Attention to Detail</span>
+            <span class="skill-tag">Team Collaboration</span>
+            <span class="skill-tag">Communication</span>
+            <span class="skill-tag">Analytical Thinking</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background: rgba(252, 231, 243, 0.45); border-top: 1px solid var(--border);">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-subtitle">Feel free to reach out</p>
+      <div class="contact-box">
+        <div>
+          <div class="contact-item">
+            <strong>Email</strong>
+            <a href="mailto:aisat.velasco241963@gmail.com">aisat.velasco241963@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <strong>Phone Number</strong>
+            <a href="tel:+639070798576">+63 907 079 8576</a>
+          </div>
+          <div class="contact-item">
+            <strong>Facebook</strong>
+            <a href="https://www.facebook.com/gelmaevelasco" target="_blank" rel="noopener noreferrer">Angelica Velasco</a>
+          </div>
+          <div class="contact-item">
+            <strong>Location</strong>
+            <span>Cavite, Philippines</span>
+          </div>
+        </div>
+
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for messaging Angelica!');">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <textarea rows="3" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#education">Education</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-links">
+          <a href="mailto:aisat.velasco241963@gmail.com">Email</a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="tel:+639070798576">Call</a>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    menuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    document.querySelectorAll('#navMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
